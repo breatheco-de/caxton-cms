@@ -129,9 +129,12 @@ export async function startServer(
     const serverEntry = path.join(packageRoot, "server", "index.ts");
     const tsxBin = path.join(packageRoot, "node_modules", ".bin", "tsx");
     const runner = fs.existsSync(tsxBin) ? tsxBin : "npx";
+    // cwd is PROJECT_ROOT, so tsx would not find the package tsconfig and the
+    // @shared/* path aliases would fail to resolve. Point at it explicitly.
+    const tsconfigArgs = ["--tsconfig", path.join(packageRoot, "tsconfig.json")];
     const args = fs.existsSync(tsxBin)
-      ? [serverEntry]
-      : ["tsx", serverEntry];
+      ? [...tsconfigArgs, serverEntry]
+      : ["tsx", ...tsconfigArgs, serverEntry];
     child = spawn(runner, args, {
       cwd: projectRoot,
       env: {
