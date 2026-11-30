@@ -1,6 +1,6 @@
 # Installation Manual
 
-This document explains how to set up and run the AI Reskilling Platform locally and in production, and provides a complete reference for every environment variable the platform reads.
+This document explains how to set up and run Caxton locally and in production, and provides a complete reference for every environment variable the platform reads.
 
 ---
 
@@ -18,8 +18,8 @@ No other runtime or containerisation tool is required. The website runs with `np
 ## Local Setup
 
 ```
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/breatheco-de/caxton-cms.git
+cd caxton-cms
 npm install
 ```
 

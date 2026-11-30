@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/breatheco-de/caxton-cms/security/advisories/new
+    about: Please report vulnerabilities privately, not in public issues.
+  - name: Read the docs
+    url: https://github.com/breatheco-de/caxton-cms#documentation
+    about: Setup, deploy, multi-site, MCP and component guides.
